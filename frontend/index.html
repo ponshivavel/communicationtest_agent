@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Communication Assessment Agent</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>🗣️ Communication Assessment Agent</h1>
+  <p>Get instant AI feedback on your written and spoken communication skills.</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="text">✍️ Written Communication</button>
+  <button class="tab-btn" data-tab="speech">🎤 Spoken Communication</button>
+</div>
+
+<!-- ============ WRITTEN TAB ============ -->
+<section id="text-tab" class="tab-content active">
+  <h2>Written Communication Assessment</h2>
+  <p class="hint">Paste an email, essay, self-introduction, or any written sample (min. 5 words).</p>
+  <textarea id="textInput" rows="8" placeholder="Type or paste your text here..."></textarea>
+  <button id="analyzeTextBtn" class="primary-btn">Analyze Text</button>
+  <div id="textLoading" class="loading hidden">Analyzing your writing...</div>
+  <div id="textResults" class="results hidden"></div>
+</section>
+
+<!-- ============ SPEECH TAB ============ -->
+<section id="speech-tab" class="tab-content">
+  <h2>Spoken Communication Assessment</h2>
+  <p class="hint">Click "Start Recording", speak for 20–60 seconds (e.g. introduce yourself), then stop.</p>
+  <p class="browser-note">⚠️ Works best in Google Chrome (uses the browser's free built-in speech recognition).</p>
+
+  <div class="speech-controls">
+    <button id="recordBtn" class="primary-btn">🎙️ Start Recording</button>
+    <span id="timer">00:00</span>
+  </div>
+
+  <div class="transcript-box">
+    <label>Live Transcript:</label>
+    <div id="liveTranscript" class="transcript"></div>
+  </div>
+
+  <button id="analyzeSpeechBtn" class="primary-btn" disabled>Analyze Speech</button>
+  <div id="speechLoading" class="loading hidden">Analyzing your speech...</div>
+  <div id="speechResults" class="results hidden"></div>
+</section>
+
+<footer>
+  <p>Built with Flask + free Groq LLM API + browser Web Speech API — no paid services required.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
